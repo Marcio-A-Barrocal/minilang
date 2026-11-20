@@ -7,11 +7,12 @@ Ele lê a regra, aponta os erros (com linha e coluna) e só aprova a regra que e
 
 ## Como funciona
 
-A regra passa por três fases, uma depois da outra. Se uma fase encontra erro, as seguintes não rodam.
+A regra passa por quatro fases, uma depois da outra. Se uma fase encontra erro, as seguintes não rodam.
 
 1. **Léxica**: separa o texto em tokens (palavras, números, símbolos). Arquivo: `src/compiler/lexico/lexer.ts`
 2. **Sintática**: confere se os tokens estão na ordem certa e monta a árvore do programa. Arquivo: `src/compiler/sintatico/parser.ts`
 3. **Semântica**: confere se as variáveis foram declaradas, se estão no bloco certo e se os tipos combinam. Arquivos: `src/compiler/semantico/semantic.ts` e `symbols.ts`
+4. **Geração**: traduz a árvore em código de três endereços e otimiza o resultado. Arquivos: `src/compiler/geracao/tac.ts` e `otimizacao.ts`
 
 Se a regra for aprovada, a tela também consegue executá-la com valores de teste.
 
@@ -34,11 +35,18 @@ Para rodar os testes automáticos:
 npm test
 ```
 
+Para gerar as evidências em `docs/` (código de três endereços de cada exemplo, antes e depois da otimização) e rodar o teste diferencial entre o interpretador e o código gerado:
+
+```bash
+npm run geracao
+npm run diferencial
+```
+
 ## Como usar a tela
 
 - **Código MiniLang**: escreva a regra ou escolha um exemplo pronto na lista. A análise é refeita a cada alteração.
 - **Resultado**: digite os valores para os `leia` (ex.: `6 4`) e veja o que o `escreva` mostra.
-- **Análise**: mostra se a regra foi aprovada ou recusada e tem as abas Árvore, Mensagens, Símbolos e Tokens. Clicar em uma mensagem de erro leva até o local no código.
+- **Análise**: mostra se a regra foi aprovada ou recusada e tem as abas Árvore, Mensagens, Símbolos, Tokens e Código. Clicar em uma mensagem de erro leva até o local no código.
 
 ## Exemplo de regra
 

@@ -1,19 +1,25 @@
 // Quadro 3 — o que o compilador entendeu: veredito, fases e abas
-// (mensagens, árvore, símbolos, tokens). Só mostra dados; não calcula nada.
+// (mensagens, árvore, símbolos, tokens, código). Só mostra dados; não calcula nada.
 import { useState } from 'react';
-import { formatar } from '../compiler';
-import type { Diagnostico, Resultado, StatusFase } from '../compiler';
+import { codigoEmTexto, formatar } from '../compiler';
+import type { Diagnostico, Instrucao, Resultado, StatusFase } from '../compiler';
 import Arvore from './Arvore';
 
-type Aba = 'mensagens' | 'arvore' | 'simbolos' | 'tokens';
+type Aba = 'mensagens' | 'arvore' | 'simbolos' | 'tokens' | 'codigo';
 
 const FASES = [
   ['lexico', 'Léxico', 'texto → tokens'],
   ['sintatico', 'Sintático', 'tokens → árvore'],
   ['semantico', 'Semântico', 'árvore → significado'],
+  ['geracao', 'Geração', 'árvore → três endereços'],
 ] as const;
 
+/** Rótulos não são executados, então não contam como instrução. */
+const instrucoes = (codigo: readonly Instrucao[]) => codigo.filter((i) => i.op !== 'rotulo').length;
+
 const STATUS: Record<StatusFase, string> = { ok: 'aprovado', erro: 'recusado', pulada: 'não executado' };
+// A geração não julga a regra, só produz o código.
+const STATUS_GERACAO: Record<StatusFase, string> = { ...STATUS, ok: 'concluída' };
 
 interface Props {
   resultado: Resultado;
@@ -34,6 +40,7 @@ export default function Analise({ resultado: r, aoClicarMensagem }: Props) {
     ['mensagens', `Mensagens (${r.diagnosticos.length})`],
     ['simbolos', `Símbolos (${r.simbolos.length})`],
     ['tokens', `Tokens (${r.tokens.length})`],
+    ['codigo', 'Código'],
   ];
 
   return (
@@ -45,7 +52,7 @@ export default function Analise({ resultado: r, aoClicarMensagem }: Props) {
         {FASES.map(([chave, nome, desc]) => (
           <li key={chave} className={r.fases[chave]}>
             <span>{nome} <small>{desc}</small></span>
-            <b>{STATUS[r.fases[chave]]}</b>
+            <b>{(chave === 'geracao' ? STATUS_GERACAO : STATUS)[r.fases[chave]]}</b>
           </li>
         ))}
       </ol>
@@ -84,6 +91,23 @@ export default function Analise({ resultado: r, aoClicarMensagem }: Props) {
                 </tr>
               ))}</tbody>
             </table></div>)}
+
+        {aba === 'codigo' && (!r.codigo || !r.otimizado
+          ? <p className="vazio">O código de três endereços só é gerado depois que a regra passa pelas três fases de análise.</p>
+          : <div className="codigo">
+              <div>
+                <h3>Gerado <small>{instrucoes(r.codigo)} instruções</small></h3>
+                <pre>{codigoEmTexto(r.codigo)}</pre>
+              </div>
+              <div>
+                <h3>Otimizado <small>{instrucoes(r.otimizado.codigo)} instruções</small></h3>
+                <pre>{codigoEmTexto(r.otimizado.codigo)}</pre>
+              </div>
+              <p className="vazio">
+                Constantes dobradas: {r.otimizado.dobradas}. Temporários eliminados: {r.otimizado.copiasRemovidas}.
+                Atribuições mortas removidas: {r.otimizado.mortasRemovidas}.
+              </p>
+            </div>)}
 
         {aba === 'tokens' && (r.tokens.length === 0
           ? <p className="vazio">Nenhum token reconhecido.</p>

@@ -119,3 +119,9 @@ th { font-weight: 600; color: var(--suave); font-size: 13px; }
 .no.operador { background: var(--aviso-bg); color: var(--aviso); font-weight: 500; }
 .no.valor { border-color: var(--linha); background: var(--fundo); }
 .no.grupo { padding-left: 0; color: var(--suave); font-style: italic; }
+
+/* Código de três endereços: as duas versões, uma embaixo da outra */
+.codigo { display: flex; flex-direction: column; gap: 14px; }
+.codigo h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--suave); }
+.codigo h3 small { font-weight: 400; margin-left: 6px; }
+.codigo pre { margin: 0; overflow-x: auto; background: var(--fundo); border: 1px solid var(--linha); border-radius: 6px; padding: 10px 12px; font: 13px/1.6 var(--mono); }

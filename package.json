@@ -1,13 +1,15 @@
 {
   "name": "minilang",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "evidencias": "tsx scripts/evidencias.ts > docs/evidencias.md"
+    "evidencias": "tsx scripts/evidencias.ts > docs/evidencias.md",
+    "geracao": "tsx scripts/geracao.ts > docs/geracao.md",
+    "diferencial": "tsx scripts/diferencial.ts"
   },
   "dependencies": {
     "react": "^18.3.1",

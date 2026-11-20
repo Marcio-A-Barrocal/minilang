@@ -57,6 +57,22 @@ se ( temperatura > 30.0 ) {
 `,
   },
   {
+    id: 'limite', titulo: 'Alerta com limite calculado', grupo: 'aceita', esperado: 'ok', entrada: '36.0',
+    codigo: `real temperatura ;
+real limite ;
+inteiro alertas ;
+leia ( temperatura ) ;
+limite = 30.0 + 5.5 ;
+alertas = 0 ;
+se ( temperatura > limite ) {
+  alertas = alertas + 1 ;
+  escreva ( alertas ) ;
+} senao {
+  escreva ( 0 ) ;
+}
+`,
+  },
+  {
     id: 'lexico', titulo: 'Erros léxicos', grupo: 'recusa', esperado: 'lexico',
     codigo: `inteiro 2x ;
 real preco ;
