@@ -5,6 +5,8 @@ Ele lê a regra, aponta os erros (com linha e coluna) e só aprova a regra que e
 
 <img width="1920" height="950" alt="image" src="https://github.com/user-attachments/assets/e67023a1-87d4-4a83-ace5-b6c10d71a303" />
 
+**Acesse agora: https://marcio-a-barrocal.github.io/minilang/**
+
 ## Como funciona
 
 A regra passa por quatro fases, uma depois da outra. Se uma fase encontra erro, as seguintes não rodam.
